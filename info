@@ -1,0 +1,84 @@
+# 1. create local repo
+mkdir marcofuocoartworks.github.io
+cd marcofuocoartworks.github.io
+git init
+
+# 2. drop the two files
+cat > index.html <<'EOF'
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Marco Fuoco — Artworks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fafafa;--text:#111;--accent:#ff3c78;--max:1100px;--gap:1.5rem;font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    img{display:block;width:100%;height:auto;}
+    header{max-width:var(--max);margin:auto;padding:2rem var(--gap);display:flex;justify-content:space-between;align-items:center;}
+    nav a{margin-left:1.5rem;color:inherit;text-decoration:none;}nav a:hover{color:var(--accent);}
+    #hero{max-width:var(--max);margin:auto;padding:4rem var(--gap) 2rem;font-size:1.25rem;}
+    section{padding:3rem var(--gap);}h2{font-size:1.75rem;margin-bottom:1.5rem;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;}
+    figure{overflow:hidden;border-radius:4px;}figure img{transition:transform .4s ease;}figure:hover img{transform:scale(1.05);}
+    #about{max-width:600px;margin:auto;text-align:center;}
+    #contact{text-align:center;}
+    .btn{display:inline-block;margin:1rem 0 2rem;padding:.75rem 1.5rem;background:var(--accent);color:#fff;text-decoration:none;border-radius:4px;}
+    .social a{margin:0 .75rem;}
+    footer{padding:2rem;text-align:center;font-size:.75rem;opacity:.6;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Marco Fuoco</h1>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <p>Visual artist exploring colour, form and the digital sublime.</p>
+  </section>
+
+  <section id="work">
+    <h2>Selected Work</h2>
+    <div class="grid">
+      <figure><img src="img/1.jpg" alt=""/></figure>
+      <figure><img src="img/2.jpg" alt=""/></figure>
+      <figure><img src="img/3.jpg" alt=""/></figure>
+      <figure><img src="img/4.jpg" alt=""/></figure>
+      <figure><img src="img/5.jpg" alt=""/></figure>
+      <figure><img src="img/6.jpg" alt=""/></figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>Short bio: where you studied, what themes you explore, what mediums you love. 120 words max.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <a class="btn" href="mailto:marcofuocoartworks@gmail.com">marcofuocoartworks@gmail.com</a>
+    <div class="social">
+      <a href="https://instagram.com/marcofuocoartworks" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://behance.net/marcofuocoartworks" target="_blank" rel="noopener">Behance</a>
+    </div>
+  </section>
+
+  <footer>© <span id="yr"></span> Marco Fuoco</footer>
+  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
+EOF
+
+# 3. create img folder (empty for now)
+mkdir img
+
+# 4. first commit
+git add .
+git commit -m "Initial site"
